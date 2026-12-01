@@ -1,0 +1,21 @@
+:root { --accent: #c05a3e; --ink: #292524; --linkedin: #0a66c2; }
+html, body { overflow-x: clip; }
+body { color: var(--ink); background: #faf9f6; text-wrap: pretty; }
+a:focus-visible, button:focus-visible { outline: 3px solid #9a3412; outline-offset: 4px; box-shadow: 0 0 0 7px #fff; }
+a:active, button:active { transform: translateY(1px); }
+button:disabled { cursor: not-allowed; opacity: .55; }
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: #ffedd5; color: #9a3412; }
+.nav-scrolled { background: rgba(250, 249, 246, .9); box-shadow: 0 1px 0 rgba(214, 211, 209, .75); backdrop-filter: blur(16px); }
+.hero-grid { background-image: linear-gradient(rgba(214,211,209,.75) 1px, transparent 1px), linear-gradient(90deg, rgba(214,211,209,.75) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, black 45%, transparent); }
+.photo-frame::before { content: ''; position: absolute; inset: 12% -6% -5% 15%; border: 2px solid rgba(192, 90, 62, .72); border-radius: 2rem; z-index: -1; }
+.reveal { opacity: 1; transform: translateY(0); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+@starting-style { .reveal.visible { opacity: 0; transform: translateY(24px); } }
+.experience-card, .social-card, .tool-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.experience-card:hover, .social-card:hover, .tool-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(192,90,62,.12); border-color: rgba(192, 90, 62, .72); }
+.timeline::before { content: ''; position: absolute; left: 19px; top: 36px; bottom: 36px; width: 2px; background: #ffedd5; }
+.education-pattern { background-image: radial-gradient(rgba(192,90,62,.16) 1.25px, transparent 1.25px); background-size: 22px 22px; }
+.education-tag { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+.education-tag:hover { color: #fff; background: #c05a3e; transform: translateY(-2px); }
+.nav-link.active { color: #c05a3e; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .motion-ready .reveal { opacity: 1; transform: none; } }
